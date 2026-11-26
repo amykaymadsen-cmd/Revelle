@@ -337,6 +337,48 @@
   footer .footer-contact a:hover{ color:var(--bronze-light); }
 
 </style>
+<!-- PASSWORD-GATE-START (temporary preview lock - remove this block from every page to launch) -->
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function(){
+  var H="d1a40d81729c748e99931cbde7decc69a1abf6fef343a2659ecf8ebe40adf3fe", K="revelle_preview_ok_v1";
+  try{ if(localStorage.getItem(K)===H) return; }catch(e){}
+  var st=document.createElement("style");
+  st.id="gate-hide"; st.textContent="html{visibility:hidden!important}";
+  document.documentElement.appendChild(st);
+  function sha(s){
+    var b=new TextEncoder().encode(s);
+    return crypto.subtle.digest("SHA-256",b).then(function(d){
+      return Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
+    });
+  }
+  function build(){
+    var o=document.createElement("div");
+    o.style.cssText="position:fixed;inset:0;z-index:2147483647;visibility:visible;background:#0A0A0A;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Montserrat,Helvetica,Arial,sans-serif";
+    o.innerHTML='<form style="width:100%;max-width:380px;text-align:center;color:#ECE2D1">'
+      +'<div style="font-family:Marcellus,Georgia,serif;font-size:2rem;letter-spacing:.2em;color:#E3C689;margin-bottom:6px">REVELLE</div>'
+      +'<div style="font-size:.7rem;letter-spacing:.4em;color:#C9A56A;margin-bottom:34px">WELLNESS</div>'
+      +'<p style="font-size:.95rem;line-height:1.6;margin:0 0 22px;opacity:.9">This site is in private preview.<br>Please enter the password to continue.</p>'
+      +'<input type="password" id="gate-pw" placeholder="Password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:14px 16px;background:#141414;border:1px solid #7C4E19;color:#fff;font-size:1rem;text-align:center;outline:none">'
+      +'<button type="submit" style="margin-top:14px;width:100%;padding:14px;border:0;cursor:pointer;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#0A0A0A;background:linear-gradient(100deg,#B98B4A,#F2DDA8 50%,#B98B4A)">Enter</button>'
+      +'<div id="gate-err" style="height:20px;margin-top:12px;font-size:.85rem;color:#E3A08A"></div></form>';
+    document.documentElement.appendChild(o);
+    var f=o.querySelector("form"), i=o.querySelector("#gate-pw"), e=o.querySelector("#gate-err");
+    setTimeout(function(){i.focus()},50);
+    f.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      sha(i.value).then(function(h){
+        if(h===H){
+          try{localStorage.setItem(K,H)}catch(x){}
+          o.remove(); var s=document.getElementById("gate-hide"); if(s) s.remove();
+        }else{ e.textContent="That password isn't right. Please try again."; i.value=""; i.focus(); }
+      });
+    });
+  }
+  if(document.body) build(); else document.addEventListener("DOMContentLoaded",build);
+})();
+</script>
+<!-- PASSWORD-GATE-END -->
 </head>
 <body>
 <header id="siteHeader">
